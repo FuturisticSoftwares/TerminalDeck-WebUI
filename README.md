@@ -5,6 +5,8 @@
 
 ![TerminalDeck-WebUI Social Preview](assets/image-assets/og-social-preview.png)
 
+This will be the #CyberDeckOS Looks Likes:
+https://github.com/FuturisticSoftwares/CyberDeckOS
 [cyberdeckos-demo.webm](https://github.com/user-attachments/assets/8a9ea7d7-c8ce-431e-8a76-1dc5f1bb6960)
 
 **Official Repository:** <https://github.com/FuturisticSoftwares/TerminalDeck-WebUI>  
