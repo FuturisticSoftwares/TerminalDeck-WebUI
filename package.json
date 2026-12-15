@@ -1,0 +1,12 @@
+{
+  "name": "@futuristicsoftwares/terminaldeck-webui",
+  "version": "1.0.0",
+  "description": "FS-OS // TerminalDeck-WebUI standalone holographic sci-fi Cyberdeck browser interface",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FuturisticSoftwares/TerminalDeck-WebUI.git"
+  },
+  "author": "Cabin Castle (PinoyUnknown) — Team White Hat",
+  "license": "MIT"
+}

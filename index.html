@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:8765 https://api.github.com; base-uri 'self'; form-action 'self';" />
+  <title>TerminalDeck-WebUI v2.0 // FuturisticSoftwares</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="td-topbar">
+    <span class="td-brand">FUTURISTIC SOFTWARES // TERMINALDECK-WEBUI v2.0</span>
+    <div class="td-top-actions">
+      <button id="td-update-btn" type="button" class="td-btn">↻ CHECK GITHUB UPDATE</button>
+      <span id="td-clock" class="td-clock">--:--:-- UTC</span>
+    </div>
+  </header>
+  <main class="td-grid">
+    <section class="td-panel">
+      <div class="td-panel__head">CONKY LIVE TELEMETRY</div>
+      <div id="td-sys" class="td-panel__body"></div>
+    </section>
+    <section class="td-panel">
+      <div class="td-panel__head">FS-OS INTERACTIVE CONSOLE // WHITEHATDEV</div>
+      <div id="td-log" class="td-log" role="log" aria-live="polite"></div>
+      <form id="td-form" class="td-form">
+        <span class="td-prompt">whitehat@cyberdeckos:~$</span>
+        <input id="td-input" class="td-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type help, banner, status, repos, update, clear..." />
+        <button type="submit" class="td-btn">RUN</button>
+      </form>
+    </section>
+  </main>
+  <script src="src/app.js" defer></script>
+</body>
+</html>
