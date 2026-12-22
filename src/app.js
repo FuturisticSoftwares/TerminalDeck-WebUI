@@ -27,7 +27,7 @@
 
   function showBanner() {
     BANNER.forEach((l) => print(l, 'td-line--ok'));
-    print('Type "help", "status", "repos", "update", or "clear".');
+    print('Type "help", "tools", "usage <nmap|web|wifi|sqlmap|harden>", "status", "repos", "update", or "clear".');
   }
 
   async function checkUpdates() {
@@ -59,12 +59,77 @@
     });
   }
 
+  const TOOL_USAGE = {
+    nmap: [
+      '[NMAP NETWORK & PORT SCANNER]',
+      '  nmap -sn 192.168.1.0/24                 # Ping sweep LAN hosts',
+      '  nmap -sV -sC -T4 <target>               # Service versions + safe NSE scripts',
+      '  nmap -p- --open -T4 <target>            # All 65,535 open TCP ports',
+      '  sudo nmap -sS -O -A <target>            # Stealth SYN + OS detection'
+    ],
+    web: [
+      '[WEB VULNERABILITY SCANNERS]',
+      '  nikto -h https://target.local           # Web server headers & CVEs',
+      '  whatweb -v https://target.local         # Stack & CMS fingerprint',
+      '  wafw00f https://target.local            # WAF/CDN detection',
+      '  gobuster dir -u https://target.local -w /usr/share/wordlists/dirb/common.txt',
+      '  ffuf -u https://target.local/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301,302',
+      '  sslscan target.local:443                # TLS cipher & cert audit'
+    ],
+    nikto: [
+      '[NIKTO WEB SERVER SCANNER]',
+      '  nikto -h https://target.local',
+      '  nikto -h http://127.0.0.1:8765 -o nikto-report.txt'
+    ],
+    sqlmap: [
+      '[SQLMAP INJECTION AUDITOR]',
+      '  sqlmap -u "https://target.local/item?id=1" --batch --banner',
+      '  sqlmap -u "https://target.local/item?id=1" --dbs --batch'
+    ],
+    gobuster: [
+      '[GOBUSTER & FFUF WEB FUZZERS]',
+      '  gobuster dir -u https://target.local -w /usr/share/wordlists/dirb/common.txt',
+      '  ffuf -u https://target.local/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301,302'
+    ],
+    wifi: [
+      '[WI-FI & RF SCANNERS]',
+      '  iw dev                                  # List wireless adapters',
+      '  nmcli dev wifi list                     # Nearby SSIDs, channels & security',
+      '  sudo airmon-ng start wlan0              # Enable monitor mode',
+      '  sudo airodump-ng wlan0mon               # Live 2.4/5GHz AP & client scanner',
+      '  wavemon                                 # Real-time Wi-Fi signal/SNR HUD'
+    ],
+    harden: [
+      '[CYBERDECK KERNEL & OS SECURITY]',
+      '  sudo cyberdeck-harden --audit           # 12-point KSPP + UFW + AppArmor score',
+      '  sudo cyberdeck-harden --verify          # SHA-256 anti-tamper manifest check',
+      '  sudo cyber-anonymous start              # Tor IPv4/IPv6 + fingerprint shield'
+    ]
+  };
+
   function runCommand(raw) {
-    const cmd = raw.trim().toLowerCase();
+    const clean = raw.trim();
+    const parts = clean.split(/\s+/);
+    const cmd = (parts[0] || '').toLowerCase();
+    const arg = parts.slice(1).join(' ').toLowerCase();
     if (!cmd) return;
     print(`whitehat@cyberdeckos:~$ ${raw}`);
     if (cmd === 'help') {
-      print('Commands: help | banner | status | repos | update | clear');
+      print('Commands: help | tools | scanners | usage <nmap|web|nikto|sqlmap|gobuster|wifi|harden> | banner | status | repos | update | clear');
+    } else if (cmd === 'tools' || cmd === 'scanners') {
+      print('=== CYBERDECK OS // BUILT-IN SCANNER & SECURITY COMMANDS ===', 'td-line--ok');
+      print('  [NETWORK]  nmap | masscan | arp-scan | netdiscover | tshark | wireshark');
+      print('  [WEB]      nikto | sqlmap | gobuster | ffuf | whatweb | wafw00f | sslscan | wapiti | mitmproxy');
+      print('  [WI-FI]    aircrack-ng | airodump-ng | wavemon | iw | nmcli');
+      print('  [OSINT/OS] dnsrecon | exiftool | binwalk | lynis | cyberdeck-harden | cyber-anonymous');
+      print('  Type "usage nmap", "usage web", "usage wifi", "usage sqlmap", or "usage harden" for full syntax.');
+    } else if (cmd === 'usage') {
+      const lines = TOOL_USAGE[arg];
+      if (lines) {
+        lines.forEach((l, idx) => print(l, idx === 0 ? 'td-line--ok' : ''));
+      } else {
+        print('Usage: usage <nmap|web|nikto|sqlmap|gobuster|wifi|harden>  (or type "tools")');
+      }
     } else if (cmd === 'banner') {
       showBanner();
     } else if (cmd === 'status') {
